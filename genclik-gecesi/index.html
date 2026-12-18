@@ -329,9 +329,9 @@ function setze(pfad, html) {
   else st.abschnitte[+t[1]].p[+t[3]] = html;
 }
 const blatt = $("#blatt");
-blatt.addEventListener("beforeinput", (e) => { if (e.target.closest("[data-p]")) tippAnfang(); });
 blatt.addEventListener("input", (e) => {
   const el = e.target.closest("[data-p]"); if (!el) return;
+  tippAnfang();   // st hat hier noch den Stand vor der Eingabe
   setze(el.dataset.p, sauber(el.innerHTML));
   speichereSpaeter();
 });
