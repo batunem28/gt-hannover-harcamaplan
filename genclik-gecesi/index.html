@@ -307,7 +307,7 @@ function knoepfe() { $("#undo").disabled = !hist.length; $("#redo").disabled = !
 function merkeStand() { hist.push(JSON.stringify(st)); if (hist.length > 300) hist.shift(); zukunft = []; }
 let tippt = false, tippT;
 function tippAnfang() {
-  if (!tippt) { merkeStand(); tippt = true; }
+  if (!tippt) { merkeStand(); tippt = true; knoepfe(); }
   clearTimeout(tippT); tippT = setTimeout(() => { tippt = false; }, 900);
 }
 function aendere(fn, fokus) { merkeStand(); tippt = false; fn(); zeichne(); speichereSpaeter(); if (fokus) fokussiere(fokus); }
