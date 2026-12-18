@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gençlik Gecesi – Program Hazırlık Raporu</title>
+<meta name="claude:search" content="Bearbeitbarer Programmbericht für einen Jugendabend: Zeitplan-Tabelle mit Uhrzeiten und nummerierte Abschnitte zu Ort, Essen, Sicherheit, Verlosung, Rednern, Sponsoren und Versteigerung. Alle mit Vereinskonto bearbeiten dasselbe Dokument direkt im Text, Zeilen und Punkte hinzufügen oder löschen, mit Rückgängig. Sieht aus wie ein weißes A4-Dokument. Auch Ablaufplan oder Program Hazırlık Raporu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Poppins:ital,wght@1,700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9ec,#1d1f22);--bar:light-dark(#ffffff,#2a2d31);--bar-ink:light-dark(#222,#eee);--line:light-dark(#d4d4d8,#44484e);--accent:#009872}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(0,152,114,.45);outline-offset:2px}
+
+.leiste{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--bar-ink);border-bottom:1px solid var(--line)}
+.leiste-in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.leiste button{min-height:40px;padding:0 14px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:600;font-size:15px}
+.leiste button:hover:not([disabled]){border-color:var(--bar-ink)}
+.leiste button[disabled]{opacity:.4;cursor:default}
+.leiste .status{margin-left:auto;font-size:14px;opacity:.7}
+.leiste .warn{font-size:14px}
+
+.blatt{background:#fff;color:#111;max-width:820px;margin:24px auto 64px;padding:56px 64px 72px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 30px rgba(0,0,0,.08);min-height:1000px}
+@media(max-width:700px){.blatt{margin:0;padding:28px 16px 56px;box-shadow:none;min-height:0}}
+[contenteditable]{outline:none;border-radius:4px;transition:background-color .12s}
+[contenteditable]:hover{background:#f3f6f5}
+[contenteditable]:focus{background:#eaf5f1;box-shadow:0 0 0 2px #9fd6c4}
+[contenteditable]:empty::before{content:attr(data-ph);color:#a0a0a0}
+
+h1{font-family:Poppins,"Segoe UI",sans-serif;font-style:italic;font-weight:700;font-size:clamp(22px,4.4vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 22px;padding-left:4%}
+
+table{width:100%;border-collapse:collapse;font-family:Carlito,Calibri,"Segoe UI",sans-serif;font-size:clamp(16px,2.6vw,22px)}
+td{border:1.5px solid #444;padding:4px 10px;vertical-align:top;width:33.3%;position:relative}
+td div[contenteditable]{min-height:1.4em}
+.zeile-weg{position:absolute;right:-34px;top:4px;border:0;background:none;color:#999;font-size:20px;width:28px;height:28px;border-radius:6px;opacity:0}
+tr:hover .zeile-weg,.zeile-weg:focus{opacity:1}
+.zeile-weg:hover{color:#c0392b;background:#fbeae7}
+@media(max-width:700px){td{padding:3px 6px}.zeile-weg{position:static;opacity:1;float:right;margin:-2px -4px 0 4px}}
+
+.abschnitte{margin-top:34px;padding-left:9%;font-size:clamp(15px,2.3vw,19px);color:#1a1a1a}
+@media(max-width:700px){.abschnitte{padding-left:0}}
+.abschnitt{margin:0 0 12px;position:relative}
+.ab-kopf{display:flex;gap:.3em;align-items:baseline}
+.ab-kopf .nr{flex:none}
+.ab-kopf [contenteditable]{flex:1}
+.punkte{list-style:none;margin:8px 0 0;padding:0 0 0 1.6em;display:grid;gap:6px}
+.punkte li{display:flex;gap:.9em;align-items:baseline}
+.punkte li::before{content:"";flex:none;width:.4em;height:.4em;border-radius:50%;background:#111;transform:translateY(-.15em)}
+.abschnitt.ohne .punkte{padding-left:0}
+.abschnitt.ohne .punkte li::before{display:none}
+.punkte li [contenteditable]{flex:1}
+.klein{border:0;background:none;color:#8a8a8a;font-size:14px;font-weight:600;padding:4px 6px;border-radius:6px;font-family:Inter,sans-serif}
+.klein:hover{color:#006b4f;background:#eaf5f1}
+.klein.weg:hover{color:#c0392b;background:#fbeae7}
+.punkt-weg{opacity:0;flex:none;border:0;background:none;color:#999;font-size:18px;width:26px;height:26px;border-radius:6px}
+li:hover .punkt-weg,.punkt-weg:focus{opacity:1}
+.punkt-weg:hover{color:#c0392b;background:#fbeae7}
+.ab-aktionen{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 0 1.3em;opacity:0;transition:opacity .12s}
+.abschnitt:hover .ab-aktionen,.abschnitt:focus-within .ab-aktionen{opacity:1}
+@media(hover:none){.ab-aktionen,.punkt-weg{opacity:1}}
+.neu{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.neu .klein{border:1.5px dashed #cfcfcf;padding:8px 14px}
+
+.leiste a{color:inherit;font-weight:600;font-size:15px}
+.status.fehler{color:#c0392b;opacity:1;font-weight:600}
+.anmelden{max-width:520px;margin:12vh auto;padding:32px 28px;background:#fff;color:#111;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:grid;gap:14px;text-align:center}
+.anmelden h2{margin:0;font-family:Poppins,"Segoe UI",sans-serif;font-style:italic;font-size:24px}
+.anmelden p{margin:0;color:#444}
+.anmelden button{justify-self:center;min-height:50px;padding:0 24px;border-radius:12px;border:0;background:#009872;color:#fff;font-weight:700;font-size:17px}
+.anmelden button:hover{background:#00805f}
+.anmelden .fehler{color:#c0392b;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:9}
+
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  body{background:#fff}
+  .leiste,.zeile-weg,.punkt-weg,.ab-aktionen,.neu,.toast{display:none!important}
+  .blatt{margin:0;padding:0;box-shadow:none;max-width:none;min-height:0}
+  [contenteditable]{background:none!important;box-shadow:none!important}
+  [contenteditable]:empty::before{content:""}
+  .abschnitt{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="leiste" id="leiste" hidden><div class="leiste-in">
+  <button id="undo" type="button">↶ Rückgängig</button>
+  <button id="redo" type="button">↷ Wiederholen</button>
+  <button id="drucken" type="button">Drucken / PDF</button>
+  <button id="kopieren" type="button">Als Text kopieren</button>
+  <a id="teamsLink" href="#" target="_blank" rel="noopener" hidden>In Teams öffnen</a>
+  <span class="status" id="status" role="status"></span>
+</div></div>
+
+<section class="anmelden" id="anmelden">
+  <h2>Gençlik Gecesi – Program Hazırlık Raporu</h2>
+  <p>Bu rapor GT Hannover Teams'te saklanıyor. Görmek ve düzenlemek için GT hesabınla giriş yap.</p>
+  <p lang="de">Der Bericht liegt in Teams. Melde dich mit deinem GT-Konto an, um ihn zu sehen und zu bearbeiten.</p>
+  <button id="login" type="button">GT-Konto ile giriş yap</button>
+  <p class="fehler" id="loginFehler" role="alert" hidden></p>
+</section>
+
+<main class="blatt" id="blatt" aria-label="Program Hazırlık Raporu" hidden></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.30.0/lib/msal-browser.min.js"></script>
+<script>
+{
+/* Der Bericht liegt als JSON-Datei in Teams (SharePoint). Alle mit GT-Konto lesen und schreiben dieselbe Datei.
+   Anmeldung über die vorhandene App „Harcamaplan GT Hannover“; das Anmeldefenster kehrt über deren
+   registrierte Adresse (Startseite des Ausgabenplans) zurück. */
+const M365 = {
+  clientId: "b7c3c3d3-7d8d-49fc-a7db-aff784de2079",
+  tenantId: "3d0e3eed-8a5a-421c-8d7f-20a653e2a93d",
+  seite: "https://bizev.sharepoint.com/sites/GTHannover2",
+  datei: "SYK/Genclik Gecesi/Program Hazırlık Raporu (Web).json",
+  redirect: "https://batunem28.github.io/gt-hannover-harcamaplan/",
+};
+const SCOPES = ["Files.ReadWrite.All", "Sites.Read.All"];
+const $ = (s) => document.querySelector(s);
+
+/* Nur einfache Formatierung behalten (fett, kursiv, Zeilenumbruch), alles andere als Text. */
+function sauber(html) {
+  return String(html || "")
+    .replace(/<(\/?)(b|strong|i|em|br)\b[^>]*>/gi, "\u0001$1$2\u0002")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\u0001(\/?)(\w+)\u0002/g, "<$1$2>")
+    .replace(/^(<br>)+$/i, "");
+}
+const text = (html) => { const d = document.createElement("div"); d.innerHTML = sauber(html).replace(/<br>/gi, " "); return d.textContent.trim(); };
+const gueltig = (d) => d && typeof d === "object" && Array.isArray(d.zeilen) && Array.isArray(d.abschnitte);
+
+let st = { titel: "", zeilen: [["", "", ""]], abschnitte: [] };
+let hist = [], zukunft = [];
+
+/* ---------- Microsoft-Anmeldung und Datei ---------- */
+let app, konto, driveId, etag = null, dirty = false, speichertGerade = false;
+async function msal() {
+  if (app) return app;
+  if (!window.msal) throw new Error("lib");
+  app = new window.msal.PublicClientApplication({
+    auth: { clientId: M365.clientId, authority: "https://login.microsoftonline.com/" + M365.tenantId, redirectUri: M365.redirect },
+    cache: { cacheLocation: "localStorage" },
+  });
+  await app.initialize();
+  return app;
+}
+async function token() {
+  const a = await msal();
+  konto = konto || a.getActiveAccount() || a.getAllAccounts()[0];
+  if (!konto) return null;
+  try { return (await a.acquireTokenSilent({ scopes: SCOPES, account: konto })).accessToken; }
+  catch (e) {
+    const r = await a.acquireTokenPopup({ scopes: SCOPES, account: konto, redirectUri: M365.redirect });
+    return r.accessToken;
+  }
+}
+async function graph(pfad, opts = {}, roh = false) {
+  const t = await token(); if (!t) throw Object.assign(new Error("anmelden"), { status: 401 });
+  const r = await fetch("https://graph.microsoft.com/v1.0" + pfad, { cache: "no-store", ...opts, headers: { Authorization: "Bearer " + t, ...(opts.headers || {}) } });
+  if (!r.ok) throw Object.assign(new Error("graph"), { status: r.status });
+  return roh ? r : r.json();
+}
+const dateiPfad = () => `/drives/${driveId}/root:/${M365.datei.split("/").map(encodeURIComponent).join("/")}:`;
+async function laufwerk() {
+  if (driveId) return;
+  const u = new URL(M365.seite);
+  const site = await graph(`/sites/${u.hostname}:${u.pathname}`);
+  driveId = (await graph(`/sites/${site.id}/drive?$select=id`)).id;
+}
+function zeigeInfo(meta) {
+  const wer = meta.lastModifiedBy && meta.lastModifiedBy.user && meta.lastModifiedBy.user.displayName;
+  const wann = meta.lastModifiedDateTime ? new Date(meta.lastModifiedDateTime).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  setStatus(`In Teams gespeichert${wer ? " · " + wer : ""}${wann ? ", " + wann : ""}`);
+  if (meta.webUrl) { const a = $("#teamsLink"); a.href = meta.webUrl.replace(/\/[^/]*$/, ""); a.hidden = false; }
+}
+async function ladeDatei() {
+  await laufwerk();
+  const meta = await graph(dateiPfad() + "?$select=eTag,lastModifiedBy,lastModifiedDateTime,webUrl");
+  const r = await graph(dateiPfad() + "/content", {}, true);
+  const d = JSON.parse(await r.text());
+  if (!gueltig(d)) throw new Error("format");
+  etag = meta.eTag;
+  return { d, meta };
+}
+let speicherT;
+function speichereSpaeter() {
+  dirty = true; setStatus("Änderungen werden gespeichert …");
+  clearTimeout(speicherT); speicherT = setTimeout(speichere, 1200);
+}
+async function speichere() {
+  if (speichertGerade) { speicherT = setTimeout(speichere, 600); return; }
+  speichertGerade = true; dirty = false;
+  const inhalt = JSON.stringify(st);
+  try {
+    const meta = await graph(dateiPfad() + "/content", {
+      method: "PUT", body: inhalt,
+      headers: { "Content-Type": "application/json", ...(etag ? { "If-Match": etag } : {}) },
+    });
+    etag = meta.eTag; zeigeInfo(meta);
+  } catch (e) {
+    if (e.status === 412) {
+      // Jemand anderes hat in der Zwischenzeit gespeichert: dessen Stand zeigen, die eigene Fassung bleibt über Rückgängig erreichbar.
+      try {
+        const { d, meta } = await ladeDatei();
+        hist.push(inhalt); zukunft = [];
+        st = d; zeichne(); zeigeInfo(meta);
+        zeigeToast("Jemand anderes hat gerade gespeichert. Du siehst jetzt den neuen Stand. Mit Rückgängig holst du deine Fassung zurück.");
+      } catch (x) { fehlerStatus(x); }
+    } else { dirty = true; fehlerStatus(e); }
+  } finally { speichertGerade = false; }
+}
+function fehlerStatus(e) {
+  const t = e.status === 401 || e.message === "anmelden" ? "Nicht angemeldet. Bitte Seite neu laden."
+    : e.status === 403 ? "Dein Konto darf diese Datei nicht ändern."
+    : e.status === 404 ? "Die Datei in Teams wurde nicht gefunden."
+    : "Speichern hat nicht geklappt. Prüfe die Internetverbindung, es wird erneut versucht.";
+  setStatus(t, true);
+  if (dirty) { clearTimeout(speicherT); speicherT = setTimeout(speichere, 8000); }
+}
+function setStatus(t, fehler) { const el = $("#status"); el.textContent = t; el.classList.toggle("fehler", !!fehler); }
+/* Alle 15 Sekunden nachsehen, ob jemand anderes gespeichert hat. */
+async function pruefeNeu() {
+  if (dirty || speichertGerade || document.hidden || !driveId) return;
+  if (document.activeElement && document.activeElement.isContentEditable) return;
+  try {
+    const meta = await graph(dateiPfad() + "?$select=eTag,lastModifiedBy,lastModifiedDateTime,webUrl");
+    if (meta.eTag !== etag) {
+      const { d } = await ladeDatei();
+      if (dirty) return;
+      hist.push(JSON.stringify(st)); zukunft = [];
+      st = d; zeichne(); zeigeInfo(meta);
+      zeigeToast("Neuer Stand aus Teams geladen.");
+    }
+  } catch (e) { /* beim nächsten Mal */ }
+}
+
+async function oeffne() {
+  $("#loginFehler").hidden = true;
+  setStatus("Wird geladen …");
+  const { d, meta } = await ladeDatei();
+  st = d; zeichne(); zeigeInfo(meta);
+  $("#anmelden").hidden = true; $("#leiste").hidden = false; $("#blatt").hidden = false;
+  setInterval(pruefeNeu, 15000);
+  document.addEventListener("visibilitychange", pruefeNeu);
+}
+function loginFehler(e) {
+  const t = e && e.message === "lib" ? "Die Microsoft-Anmeldung konnte nicht geladen werden. Prüfe deine Internetverbindung."
+    : e && e.errorCode === "popup_window_error" ? "Das Anmeldefenster wurde blockiert. Erlaube Pop-ups für diese Seite und versuch es noch einmal."
+    : e && e.errorCode === "user_cancelled" ? "Anmeldung abgebrochen."
+    : e && (e.status === 403 || e.status === 404) ? "Mit diesem Konto ist der Bericht nicht erreichbar. Melde dich mit deinem GT-Konto (@igmghannover.de) an."
+    : "Das hat nicht geklappt. Bitte versuch es noch einmal.";
+  const el = $("#loginFehler"); el.textContent = t; el.hidden = false;
+}
+$("#login").addEventListener("click", async () => {
+  const b = $("#login"); b.disabled = true;
+  try {
+    const a = await msal();
+    const r = await a.loginPopup({ scopes: SCOPES, prompt: "select_account", redirectUri: M365.redirect });
+    konto = r.account; a.setActiveAccount(konto);
+    await oeffne();
+  } catch (e) { loginFehler(e); }
+  finally { b.disabled = false; }
+});
+(async () => {
+  try { const a = await msal(); if (a.getAllAccounts().length && await token()) await oeffne(); }
+  catch (e) { /* dann per Knopf anmelden */ }
+})();
+
+/* ---------- Zeichnen ---------- */
+const feld = (pfad, html, ph, tag = "div") => `<${tag} contenteditable="true" data-p="${pfad}" data-ph="${ph}" spellcheck="false">${sauber(html)}</${tag}>`;
+function zeichne() {
+  $("#blatt").innerHTML = `
+    ${feld("titel", st.titel, "Başlık", "h1")}
+    <table><tbody>
+      ${st.zeilen.map((z, r) => `<tr>${z.map((c, k) => `<td>${feld(`z.${r}.${k}`, c, "")}${k === 2 ? `<button class="zeile-weg" type="button" data-zweg="${r}" aria-label="Zeile ${r + 1} löschen">×</button>` : ""}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <div class="neu"><button class="klein" type="button" data-a="zeile">+ Zeile</button></div>
+    <div class="abschnitte">
+      ${st.abschnitte.map((a, s) => `
+        <section class="abschnitt${a.ohne ? " ohne" : ""}">
+          <div class="ab-kopf"><span class="nr">${s + 1}.</span>${feld(`a.${s}.t`, a.t, "Başlık")}</div>
+          <ul class="punkte">
+            ${a.p.map((p, i) => `<li>${feld(`a.${s}.p.${i}`, p, "Madde")}<button class="punkt-weg" type="button" data-pweg="${s}.${i}" aria-label="Punkt löschen">×</button></li>`).join("")}
+          </ul>
+          <div class="ab-aktionen">
+            <button class="klein" type="button" data-pneu="${s}">+ Punkt</button>
+            <button class="klein" type="button" data-hoch="${s}" ${s === 0 ? "disabled" : ""}>↑</button>
+            <button class="klein" type="button" data-runter="${s}" ${s === st.abschnitte.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="klein" type="button" data-art="${s}">${a.ohne ? "Mit Aufzählungspunkten" : "Ohne Aufzählungspunkte"}</button>
+            <button class="klein weg" type="button" data-aweg="${s}">Abschnitt löschen</button>
+          </div>
+        </section>`).join("")}
+      <div class="neu"><button class="klein" type="button" data-a="abschnitt">+ Abschnitt</button></div>
+    </div>`;
+  knoepfe();
+}
+function knoepfe() { $("#undo").disabled = !hist.length; $("#redo").disabled = !zukunft.length; }
+
+/* ---------- Rückgängig ---------- */
+function merkeStand() { hist.push(JSON.stringify(st)); if (hist.length > 300) hist.shift(); zukunft = []; }
+let tippt = false, tippT;
+function tippAnfang() {
+  if (!tippt) { merkeStand(); tippt = true; }
+  clearTimeout(tippT); tippT = setTimeout(() => { tippt = false; }, 900);
+}
+function aendere(fn, fokus) { merkeStand(); tippt = false; fn(); zeichne(); speichereSpaeter(); if (fokus) fokussiere(fokus); }
+function rueck() { if (!hist.length) return; zukunft.push(JSON.stringify(st)); st = JSON.parse(hist.pop()); tippt = false; zeichne(); speichereSpaeter(); }
+function vor() { if (!zukunft.length) return; hist.push(JSON.stringify(st)); st = JSON.parse(zukunft.pop()); tippt = false; zeichne(); speichereSpaeter(); }
+function fokussiere(pfad, amEnde = true) {
+  const el = document.querySelector(`[data-p="${pfad}"]`); if (!el) return;
+  el.focus();
+  const r = document.createRange(); r.selectNodeContents(el); r.collapse(!amEnde);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+/* ---------- Text übernehmen ---------- */
+function setze(pfad, html) {
+  const t = pfad.split(".");
+  if (t[0] === "titel") st.titel = html;
+  else if (t[0] === "z") st.zeilen[+t[1]][+t[2]] = html;
+  else if (t[2] === "t") st.abschnitte[+t[1]].t = html;
+  else st.abschnitte[+t[1]].p[+t[3]] = html;
+}
+const blatt = $("#blatt");
+blatt.addEventListener("beforeinput", (e) => { if (e.target.closest("[data-p]")) tippAnfang(); });
+blatt.addEventListener("input", (e) => {
+  const el = e.target.closest("[data-p]"); if (!el) return;
+  setze(el.dataset.p, sauber(el.innerHTML));
+  speichereSpaeter();
+});
+blatt.addEventListener("paste", (e) => {
+  if (!e.target.closest("[data-p]")) return;
+  e.preventDefault();
+  document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain").replace(/\s*\n\s*/g, " "));
+});
+blatt.addEventListener("keydown", (e) => {
+  const el = e.target.closest("[data-p]"); if (!el) return;
+  const t = el.dataset.p.split(".");
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    if (t[0] === "a" && t[2] === "p") {
+      const s = +t[1], i = +t[3];
+      return aendere(() => st.abschnitte[s].p.splice(i + 1, 0, ""), `a.${s}.p.${i + 1}`);
+    }
+    if (t[0] === "a" && t[2] === "t") {
+      const s = +t[1];
+      if (!st.abschnitte[s].p.length) return aendere(() => st.abschnitte[s].p.push(""), `a.${s}.p.0`);
+      return fokussiere(`a.${s}.p.0`, false);
+    }
+    if (t[0] === "z") {
+      const r = +t[1], k = +t[2];
+      if (k < 2) return fokussiere(`z.${r}.${k + 1}`);
+      if (r < st.zeilen.length - 1) return fokussiere(`z.${r + 1}.0`);
+      return aendere(() => st.zeilen.push(["", "", ""]), `z.${r + 1}.0`);
+    }
+    if (t[0] === "titel") return fokussiere("z.0.0");
+  }
+  if (e.key === "Backspace" && t[0] === "a" && t[2] === "p" && !el.textContent.length) {
+    e.preventDefault();
+    const s = +t[1], i = +t[3];
+    return aendere(() => st.abschnitte[s].p.splice(i, 1), i > 0 ? `a.${s}.p.${i - 1}` : `a.${s}.t`);
+  }
+});
+/* Beim Verlassen eines Feldes sofort speichern. */
+blatt.addEventListener("focusout", () => { if (dirty) { clearTimeout(speicherT); speichere(); } });
+window.addEventListener("beforeunload", (e) => { if (dirty || speichertGerade) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Knöpfe ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (b.id === "undo") return rueck();
+  if (b.id === "redo") return vor();
+  if (b.id === "drucken") return window.print();
+  if (b.id === "kopieren") return kopiere();
+  if (d.a === "zeile") return aendere(() => st.zeilen.push(["", "", ""]), `z.${st.zeilen.length}.0`);
+  if (d.a === "abschnitt") return aendere(() => st.abschnitte.push({ t: "", p: [""] }), `a.${st.abschnitte.length}.t`);
+  if (d.zweg) return aendere(() => st.zeilen.splice(+d.zweg, 1));
+  if (d.pneu) { const s = +d.pneu; return aendere(() => st.abschnitte[s].p.push(""), `a.${s}.p.${st.abschnitte[s].p.length}`); }
+  if (d.pweg) { const [s, i] = d.pweg.split(".").map(Number); return aendere(() => st.abschnitte[s].p.splice(i, 1)); }
+  if (d.aweg) return aendere(() => st.abschnitte.splice(+d.aweg, 1));
+  if (d.art) return aendere(() => { const a = st.abschnitte[+d.art]; a.ohne = !a.ohne; });
+  const tausch = (a, z) => { const l = st.abschnitte; [l[a], l[z]] = [l[z], l[a]]; };
+  if (d.hoch) return aendere(() => tausch(+d.hoch, +d.hoch - 1));
+  if (d.runter) return aendere(() => tausch(+d.runter, +d.runter + 1));
+});
+document.addEventListener("keydown", (e) => {
+  if (!(e.ctrlKey || e.metaKey) || $("#blatt").hidden) return;
+  const k = e.key.toLowerCase();
+  if (k === "z" && !e.shiftKey) { e.preventDefault(); rueck(); }
+  else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); vor(); }
+});
+
+/* ---------- Text für WhatsApp & Co. ---------- */
+function alsText() {
+  const z = [text(st.titel), ""];
+  st.zeilen.filter((r) => r.some((c) => text(c))).forEach((r) => z.push([text(r[1]), text(r[0]), text(r[2])].filter(Boolean).join("  ")));
+  st.abschnitte.forEach((a, s) => {
+    z.push("", `${s + 1}. ${text(a.t)}`);
+    a.p.map(text).filter(Boolean).forEach((p) => z.push((a.ohne ? "" : "• ") + p));
+  });
+  return z.join("\n");
+}
+async function kopiere() {
+  try { await navigator.clipboard.writeText(alsText()); zeigeToast("Text kopiert"); }
+  catch (e) { zeigeToast("Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand."); }
+}
+let toastT;
+function zeigeToast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 5000); }
+}
+</script>
+</body>
+</html>
